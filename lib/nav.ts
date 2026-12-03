@@ -12,14 +12,7 @@ export const CONTACT_HREF = "/contact";
 
 export const LINKEDIN_HREF = "https://www.linkedin.com/company/packahead/";
 
-// Legal pages in the footer. None of them exist yet; point each href at its
-// page once written. PRIVACY_HREF is also used by the forms' consent text.
-export const PRIVACY_HREF = "#";
-
-export const LEGAL_LINKS = [
-  { label: "Terms of use", href: "#" },
-  { label: "Privacy policy", href: PRIVACY_HREF },
-  { label: "Cookie policy", href: "#" },
-  { label: "Accessibility statement", href: "#" },
-  { label: "Sitemap", href: "#" },
-] as const;
+// Legal pages in the footer (see lib/site.ts). PRIVACY_HREF is also used by
+// the forms' consent text.
+export { LEGAL_PAGES as LEGAL_LINKS } from "./site";
+export const PRIVACY_HREF = "/privacy-policy";

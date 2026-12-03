@@ -68,9 +68,9 @@ export default function SiteFooter() {
           <span className={styles.copy}>© 2026 PackAhead</span>
           <nav className={styles.legal} aria-label="Legal">
             {LEGAL_LINKS.map((link) => (
-              <a key={link.label} href={link.href}>
+              <Link key={link.label} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <a
