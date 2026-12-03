@@ -33,7 +33,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 48px -24px rgba(11, 18, 32, 0.25);
+  box-shadow: var(--shadow-card);
 }
 
 .number {

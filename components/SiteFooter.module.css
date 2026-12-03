@@ -10,7 +10,7 @@
   column-gap: var(--gutter);
   align-items: start;
   padding: 72px 0 56px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid var(--on-dark-line);
 }
 
 .intro {
@@ -25,14 +25,14 @@
   font-weight: 400;
   font-size: var(--h2-sm-size);
   line-height: 1.1;
-  color: #fff;
+  color: var(--white);
 }
 
 .introText {
   max-width: 420px;
   font-size: 16px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 /* Brand on columns 1–4. The three link columns share columns 7–12, the
@@ -67,7 +67,7 @@
   max-width: 330px;
   font-size: 16px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 .col {
@@ -86,11 +86,11 @@
 .colLink {
   font-size: 16px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 .colLink:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 /* Below the link columns: the EU funding row across the full width (white
@@ -114,7 +114,7 @@
 .fundingText {
   font-size: 12px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--on-dark-muted);
 }
 
 /* Base row: copyright, legal links, and the credit pushed to the right. */
@@ -123,11 +123,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid var(--on-dark-line);
   padding: 28px 0 56px;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--on-dark-muted);
 }
 
 .copy {
@@ -144,13 +144,13 @@
 
 .legal a,
 .credit {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--on-dark-muted);
   transition: color 0.2s;
 }
 
 .legal a:hover,
 .credit:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 .credit {
@@ -160,7 +160,7 @@
 
 .creditName {
   font-weight: 600;
-  color: #fff;
+  color: var(--white);
 }
 
 /* The form is a direct child of .top (NewsletterForm renders it). */

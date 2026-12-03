@@ -27,7 +27,7 @@
   padding: 0 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--white);
   font-weight: 500;
   font-size: var(--label-size);
   letter-spacing: var(--tracking-label);
@@ -44,7 +44,7 @@
 .fchipOn:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--white);
 }
 
 .fcount {
@@ -74,7 +74,7 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   transition: border-color 0.25s ease;
 }
@@ -103,7 +103,7 @@
   right: 0;
   width: 40px;
   height: 40px;
-  background: linear-gradient(225deg, #fff 50%, rgba(22, 6, 105, 0.1) 50%);
+  background: linear-gradient(225deg, var(--white) 50%, rgba(22, 6, 105, 0.1) 50%);
   border-bottom-left-radius: 6px;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .cPublication .cover {
-  background: #defafe;
+  background: var(--tint-cyan);
 }
 
 .cPress .cover {
@@ -141,11 +141,11 @@
 
 .cFactsheet .cover {
   background: var(--blue);
-  color: #fff;
+  color: var(--white);
 }
 
 .cFactsheet .cover::after {
-  background: linear-gradient(225deg, #fff 50%, rgba(255, 255, 255, 0.2) 50%);
+  background: linear-gradient(225deg, var(--white) 50%, var(--on-dark-line) 50%);
 }
 
 .body {

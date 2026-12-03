@@ -18,7 +18,7 @@
   padding: 0 24px;
   border-radius: var(--radius-sm);
   background: var(--blue);
-  color: #fff;
+  color: var(--white);
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 500;
   font-size: 14px;
@@ -37,7 +37,7 @@
   min-height: 52px;
   border-radius: var(--radius-sm);
   background: var(--mint);
-  color: #052018;
+  color: var(--on-mint);
   font-size: 19px;
   transition: background 0.3s ease, color 0.3s ease;
 }
@@ -62,12 +62,12 @@
 
 .group:hover .main {
   background: var(--mint);
-  color: #052018;
+  color: var(--on-mint);
 }
 
 .group:hover .arrow {
   background: var(--blue);
-  color: #fff;
+  color: var(--white);
 }
 
 .group:hover .track {

@@ -1,7 +1,7 @@
 .aurora {
   position: absolute;
   inset: 0;
-  background-color: #170769;
+  background-color: var(--dark-base);
   background-image: url("/background/aurora.svg");
   background-size: cover;
   background-position: center;

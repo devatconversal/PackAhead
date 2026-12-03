@@ -67,7 +67,7 @@
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 500;
   font-size: var(--label-size);
-  color: #fff;
+  color: var(--white);
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(8, 6, 30, 0.5);

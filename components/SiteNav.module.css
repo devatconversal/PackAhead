@@ -23,8 +23,8 @@
   gap: 6px;
   padding: 6px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--on-dark-fill);
+  border: 1px solid var(--on-dark-line);
   backdrop-filter: blur(10px);
 }
 
@@ -39,14 +39,14 @@
   font-weight: 500;
   font-size: 14px;
   letter-spacing: var(--tracking-label);
-  color: #fff;
+  color: var(--white);
   white-space: nowrap;
   transition: background 0.18s ease;
 }
 
 .link:hover {
   background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  color: var(--white);
 }
 
 .active {
@@ -59,11 +59,11 @@
 
 .contact:hover {
   background: var(--blue-hover);
-  color: #fff;
+  color: var(--white);
 }
 
 .contactActive {
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 2px var(--on-dark-muted);
 }
 
 /* Mobile menu */
@@ -76,8 +76,8 @@
   height: 48px;
   padding: 0;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--on-dark-fill);
+  border: 1px solid var(--on-dark-line);
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -95,7 +95,7 @@
   width: 20px;
   height: 2px;
   border-radius: 2px;
-  background: #fff;
+  background: var(--white);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -110,8 +110,8 @@
 }
 
 .menuButtonOpen {
-  background: #fff;
-  border-color: #fff;
+  background: var(--white);
+  border-color: var(--white);
 }
 
 .menuButtonOpen .burger i {
@@ -137,7 +137,7 @@
   flex-direction: column;
   overflow-y: auto;
   padding: 24px var(--grid-margin) 28px;
-  color: #fff;
+  color: var(--white);
   background:
     linear-gradient(180deg, rgba(23, 7, 105, 0.9) 0%, rgba(23, 7, 105, 0.78) 55%, rgba(23, 7, 105, 0.2) 100%),
     url("/background/aurora.svg") center / cover,
@@ -166,7 +166,7 @@
   display: flex;
   flex-direction: column;
   margin-top: 48px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid var(--on-dark-line);
 }
 
 .mmLink {
@@ -175,17 +175,17 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 72px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid var(--on-dark-line);
   font-family: var(--font-sans), sans-serif;
   font-size: 32px;
   line-height: 1.1;
   letter-spacing: var(--tracking-title);
-  color: #fff;
+  color: var(--white);
   animation: mmIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .mmLink:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 .mmArrow {
@@ -196,17 +196,17 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--on-dark-line);
   font-family: var(--font-body), sans-serif;
   font-size: 18px;
-  color: #fff;
+  color: var(--white);
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .mmLink:hover .mmArrow {
   background: var(--mint);
   border-color: var(--mint);
-  color: #052018;
+  color: var(--on-mint);
 }
 
 /* The page you are on. */
@@ -249,11 +249,11 @@
   min-height: 44px;
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 .mmSecondary a:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 .mmEu {

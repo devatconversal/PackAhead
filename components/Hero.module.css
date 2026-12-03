@@ -16,7 +16,7 @@
   font-weight: 400;
   font-size: 82px;
   line-height: 1.02;
-  color: #fff;
+  color: var(--white);
 }
 
 .subRow {

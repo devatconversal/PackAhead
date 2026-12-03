@@ -62,7 +62,7 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: linear-gradient(135deg, var(--dark-base), var(--blue));
-  color: #fff;
+  color: var(--white);
   transition: transform 0.5s ease;
 }
 
@@ -132,7 +132,7 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  border: 1px solid #c9d3e1;
+  border: 1px solid var(--line-strong);
   color: var(--ink);
   font-size: 16px;
 }

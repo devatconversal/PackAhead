@@ -20,7 +20,7 @@
   font-weight: 500;
   font-size: var(--label-size);
   letter-spacing: var(--tracking-label);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--on-dark-muted);
 }
 
 .input {
@@ -29,7 +29,7 @@
   padding: 0 16px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  background: #fff;
+  background: var(--white);
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 16px;
   color: var(--ink);
@@ -50,7 +50,7 @@ select.input {
 .input:focus {
   outline: none;
   border-color: var(--mint);
-  box-shadow: 0 0 0 3px rgba(39, 220, 154, 0.35);
+  box-shadow: var(--focus-ring-dark);
 }
 
 .consent {
@@ -60,11 +60,11 @@ select.input {
   max-width: 400px;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 .consent a {
-  color: #fff;
+  color: var(--white);
   text-decoration: underline;
 }
 
@@ -79,18 +79,18 @@ select.input {
 .thanks {
   padding: 24px 28px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--on-dark-fill);
+  border: 1px solid var(--on-dark-line);
   font-size: 16px;
   line-height: 1.6;
-  color: #fff;
+  color: var(--white);
 }
 
 .requiredNote {
   margin-bottom: -4px;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--on-dark-muted);
 }
 
 .required {

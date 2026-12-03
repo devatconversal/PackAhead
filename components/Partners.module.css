@@ -57,7 +57,7 @@
   align-items: center;
   justify-content: center;
   height: 120px;
-  background: #fff;
+  background: var(--white);
   transition: background 0.25s ease;
 }
 

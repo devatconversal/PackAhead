@@ -9,7 +9,7 @@
   font-weight: 400;
   font-size: 44px;
   line-height: 1.2;
-  color: #377fff;
+  color: var(--blue);
 }
 
 @media (max-width: 820px) {
@@ -22,10 +22,10 @@
    range (--s → --e), so the whole sentence is blue by mid-screen. */
 @keyframes statementWord {
   from {
-    color: #dcdcdc;
+    color: var(--text-faded);
   }
   to {
-    color: #377fff;
+    color: var(--blue);
   }
 }
 

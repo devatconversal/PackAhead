@@ -80,7 +80,7 @@
 .mileFuture {
   border-bottom-style: dashed;
   border-bottom-color: var(--mint);
-  color: #0f8a5f;
+  color: var(--mint-dark);
 }
 
 @media (max-width: 1180px) {
@@ -179,7 +179,7 @@
     min-height: 200px;
     background: rgb(56, 40, 132);
     border-color: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 -10px 28px rgba(8, 3, 48, 0.45);
+    box-shadow: var(--shadow-sheet);
   }
   .tool:nth-child(2) { top: 36px; }
   .tool:nth-child(3) { top: 48px; }

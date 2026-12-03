@@ -107,11 +107,11 @@
 }
 
 .onDark {
-  color: #fff;
+  color: var(--white);
 }
 
 .onDarkSoft {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 /* ---------- Text link with arrow ---------- */
@@ -147,7 +147,7 @@
 
 .visitDark,
 .visitDark:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 /* ---------- Cards ---------- */
@@ -175,18 +175,18 @@
   min-height: 220px;
   padding: 28px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--on-dark-fill);
+  border: 1px solid var(--on-dark-line);
 }
 
 .glassCard h3 {
-  color: #fff;
+  color: var(--white);
 }
 
 .glassCard p {
   font-size: 16px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 .glassNumber {
@@ -211,7 +211,7 @@
   flex: 1 1 420px;
   font-size: 16px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-dark);
 }
 
 .noteLabel {
@@ -229,7 +229,7 @@
   padding: 16px 16px 22px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
@@ -300,7 +300,7 @@
   grid-column: 7 / span 6;
   padding: 8px 40px;
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--white);
 }
 
 .whyItem {
