@@ -173,7 +173,11 @@
     gap: 16px;
     align-items: start;
   }
-  .tool {
+  /* The cards stack while scrolling, so each one must be fully opaque:
+     otherwise the text of the card behind shows through. The extra
+     .tools makes this win over the translucent ui.glassCard fill, whatever
+     order the stylesheets load in (client-side navigation can change it). */
+  .tools .tool {
     position: sticky;
     top: 24px;
     min-height: 200px;
@@ -181,13 +185,13 @@
     border-color: rgba(255, 255, 255, 0.22);
     box-shadow: var(--shadow-sheet);
   }
-  .tool:nth-child(2) { top: 36px; }
-  .tool:nth-child(3) { top: 48px; }
-  .tool:nth-child(4) { top: 60px; }
-  .tool:nth-child(5) { top: 72px; }
-  .tool:nth-child(6) { top: 84px; }
-  .tool:nth-child(7) { top: 96px; }
-  .tool:nth-child(8) { top: 108px; }
+  .tools .tool:nth-child(2) { top: 36px; }
+  .tools .tool:nth-child(3) { top: 48px; }
+  .tools .tool:nth-child(4) { top: 60px; }
+  .tools .tool:nth-child(5) { top: 72px; }
+  .tools .tool:nth-child(6) { top: 84px; }
+  .tools .tool:nth-child(7) { top: 96px; }
+  .tools .tool:nth-child(8) { top: 108px; }
 }
 
 /* Scroll motion (CSS scroll-driven animations). Browsers without support,
