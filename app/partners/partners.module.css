@@ -15,7 +15,12 @@
 .coordVisual {
   grid-column: 1 / span 4;
   height: 240px;
-  background: transparent;
+}
+
+/* The VTT logo sits straight on the light-blue panel, without the grey
+   tile of the partner cards. .logo.coordVisual outranks .logo below. */
+.logo.coordVisual {
+  background: none;
 }
 
 .coordCopy {
