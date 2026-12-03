@@ -16,8 +16,8 @@
 :root {
   /* ---------- Colour ---------- */
   --white: #ffffff;
-  --blue: #377FFF;
-  --blue-hover: #1F6BEE;
+  --blue: #0A62FF; /* white on blue 5.0:1, blue text on white 5.0:1 */
+  --blue-hover: #0052DB;
   --mint: #27DC9A;
   --mint-dark: #0F8A5F; /* mint as text on light backgrounds (4.4:1 on white) */
   --on-mint: #052018; /* text on mint */
@@ -85,7 +85,7 @@
   --shadow-card: 0 24px 48px -24px rgba(11, 18, 32, 0.25); /* lifted card on hover */
   --shadow-popover: 0 8px 24px rgba(11, 18, 32, 0.16); /* map labels */
   --shadow-sheet: 0 -10px 28px rgba(8, 3, 48, 0.45); /* stacked cards on phones */
-  --focus-ring: 0 0 0 3px rgba(55, 127, 255, 0.18); /* inputs on light */
+  --focus-ring: 0 0 0 3px rgba(10, 98, 255, 0.18); /* inputs on light */
   --focus-ring-dark: 0 0 0 3px rgba(39, 220, 154, 0.35); /* inputs on dark */
 
   /* ---------- Spacing ---------- */

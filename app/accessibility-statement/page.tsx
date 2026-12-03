@@ -41,8 +41,9 @@ export default function AccessibilityStatementPage() {
       </p>
       <ul>
         <li>
-          The contrast between white text and the blue buttons, and of some blue links on a
-          light background, is lower than the 4.5:1 the guidelines ask for small text.
+          Small blue links on a light-blue panel (such as &ldquo;Visit website&rdquo; on the
+          coordinator block) have a contrast of 4.4:1, just under the 4.5:1 the guidelines
+          ask for small text.
         </li>
         <li>
           Some documents in the media corner are PDF files that may not be fully accessible
