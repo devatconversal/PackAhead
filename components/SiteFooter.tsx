@@ -79,7 +79,14 @@ export default function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Website by <span className={styles.creditName}>Conversal</span>
+            Website by{" "}
+            <Image
+              className={styles.creditLogo}
+              src="/brand/conversal-white.svg"
+              alt="Conversal"
+              width={108}
+              height={16}
+            />
           </a>
         </div>
       </FramedPanel>

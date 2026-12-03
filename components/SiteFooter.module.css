@@ -158,9 +158,18 @@
   white-space: nowrap;
 }
 
-.creditName {
-  font-weight: 600;
-  color: var(--white);
+.credit {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.4em;
+}
+
+/* Conversal logo in white, sized to sit on the text line. */
+.creditLogo {
+  display: block;
+  width: auto;
+  height: 16px;
+  transform: translateY(1px);
 }
 
 /* The form is a direct child of .top (NewsletterForm renders it). */
