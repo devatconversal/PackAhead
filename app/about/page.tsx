@@ -17,7 +17,7 @@ const FACTS = [
   { value: "4 years", label: "Project duration" },
   { value: "1 Sep 2026", label: "Official start" },
   { value: "13 partners", label: "Research and industry" },
-  { value: "TRL 7", label: "Demonstrated in practice by 2030" },
+  { value: "TRL 7", label: "Demonstrated in practice\u00a0by 2030" },
 ];
 
 const STEPS = [

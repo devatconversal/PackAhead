@@ -9,10 +9,35 @@
   font-weight: 400;
   font-size: 44px;
   line-height: 1.2;
-  }
+  color: #377fff;
+}
 
 @media (max-width: 820px) {
   .text {
     font-size: 30px;
+  }
+}
+
+/* Words colour from light grey to blue while scrolling; each word has its own
+   range (--s → --e), so the whole sentence is blue by mid-screen. */
+@keyframes statementWord {
+  from {
+    color: #dcdcdc;
+  }
+  to {
+    color: #377fff;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-height: 1600px) and (prefers-reduced-motion: no-preference) {
+    .text {
+      view-timeline-name: --statement;
+    }
+    .word {
+      animation: statementWord linear both;
+      animation-timeline: --statement;
+      animation-range: cover var(--s) cover var(--e);
+    }
   }
 }

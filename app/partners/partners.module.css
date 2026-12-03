@@ -446,24 +446,13 @@
   .pinTip.pinTipMobileOnly {
     display: block;
   }
-  /* 44px tap area on every pin; labels keep the same distance to the dot. */
+  /* 44px tap area on every pin. Labels are placed from the pin's 0×0
+     anchor, so their offsets above stay as they are. */
   .pin {
     width: 44px;
     height: 44px;
     left: -22px;
     top: -22px;
-  }
-  .pinTip {
-    left: 26px;
-    bottom: 20px;
-  }
-  .pinTipFlipMobile {
-    left: auto;
-    right: 26px;
-  }
-  .pinTipBelowMobile {
-    bottom: auto;
-    top: 26px;
   }
   /* Compact Korea inset: map left, label right. */
   .inset {
@@ -495,6 +484,13 @@
     width: calc(var(--w) * 0.7);
     height: calc(var(--h) * 0.7);
     max-width: 72%;
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .card > span:last-child {
+    margin-top: 0;
   }
 }
 

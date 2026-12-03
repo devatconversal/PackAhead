@@ -5,13 +5,15 @@ type Props = {
   label: string;
   /** Kept for existing call sites; both variants look the same. */
   variant?: "dark" | "light";
+  /** Marks the link as the current page (e.g. Contact while on /contact). */
+  current?: boolean;
 } & ({ href: string; type?: never } | { href?: never; type: "submit" | "button" });
 
 /**
  * The two-part blue/mint button. Pass `href` for a link, or `type` to
  * render a real <button> (form submits).
  */
-export default function SwapButton({ href, type, label }: Props) {
+export default function SwapButton({ href, type, label, current }: Props) {
   const className = styles.group;
   const inner = (
     <>
@@ -34,7 +36,7 @@ export default function SwapButton({ href, type, label }: Props) {
   }
 
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} aria-current={current ? "page" : undefined}>
       {inner}
     </Link>
   );

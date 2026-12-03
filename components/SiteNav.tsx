@@ -123,7 +123,7 @@ export default function SiteNav() {
           </nav>
 
           <div className={styles.mmCta} style={{ animationDelay: "280ms" }} onClick={close}>
-            <SwapButton href={CONTACT_HREF} label="CONTACT US" />
+            <SwapButton href={CONTACT_HREF} label="CONTACT US" current={contactActive} />
             <div className={styles.mmSecondary}>
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               <a href={LINKEDIN_HREF} target="_blank" rel="noopener noreferrer">
