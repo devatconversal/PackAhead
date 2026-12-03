@@ -3,16 +3,31 @@
 import { useState } from "react";
 import SwapButton from "@/components/SwapButton";
 import { PRIVACY_HREF } from "@/lib/nav";
+import { useFormValidation, type FieldMessages } from "@/lib/useFormValidation";
 import ui from "@/components/ui.module.css";
 import styles from "./contact.module.css";
 
+const MESSAGES: FieldMessages = {
+  firstName: { missing: "Please enter your first name." },
+  lastName: { missing: "Please enter your last name." },
+  email: {
+    missing: "Please enter your email address.",
+    invalid: "Please enter a valid email address, for example name@company.com.",
+  },
+  subject: { missing: "Please enter a subject." },
+  message: { missing: "Please write your message." },
+  consent: { missing: "Please agree to the privacy policy, so we can answer you." },
+};
+
 /**
- * Contact form. No mail backend is connected yet: submitting validates the
- * fields and shows a confirmation. Wire `onSubmit` to a route handler or
- * form service before going live.
+ * Contact form. Required fields carry a *, errors appear under the field in
+ * our own wording. No mail backend is connected yet: a valid form shows the
+ * confirmation. Wire the submit to a route handler or form service once it
+ * is decided who receives the messages.
  */
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const { errors, validate, recheck, fieldProps } = useFormValidation(MESSAGES);
 
   return (
     <div className={styles.formCard}>
@@ -25,28 +40,46 @@ export default function ContactForm() {
       ) : (
         <form
           className={styles.form}
+          noValidate
+          onChange={recheck}
           onSubmit={(e) => {
             e.preventDefault();
-            setSent(true);
+            if (validate(e.currentTarget)) setSent(true);
           }}
         >
+          <p className={styles.requiredNote}>
+            Fields marked <span aria-hidden="true">*</span>
+            <span className="sr-only">with an asterisk</span> are required.
+          </p>
           <div className={styles.fieldGrid}>
-            <Field id="c-first" label="FIRST NAME" autoComplete="given-name" required />
-            <Field id="c-last" label="LAST NAME" autoComplete="family-name" required />
-            <Field id="c-email" label="EMAIL" type="email" autoComplete="email" required />
-            <Field id="c-org" label="ORGANISATION" autoComplete="organization" />
+            <Field name="firstName" label="FIRST NAME" autoComplete="given-name" required error={errors.firstName} fieldProps={fieldProps} />
+            <Field name="lastName" label="LAST NAME" autoComplete="family-name" required error={errors.lastName} fieldProps={fieldProps} />
+            <Field name="email" label="EMAIL" type="email" autoComplete="email" required error={errors.email} fieldProps={fieldProps} />
+            <Field name="organisation" label="ORGANISATION" autoComplete="organization" fieldProps={fieldProps} />
           </div>
-          <Field id="c-subject" label="SUBJECT" required />
-          <div className={styles.field}>
-            <label htmlFor="c-msg" className={styles.label}>MESSAGE</label>
-            <textarea id="c-msg" name="message" rows={6} className={`${styles.input} ${styles.textarea}`} required />
-          </div>
-          <div className={styles.consent}>
-            <input id="c-ok" name="consent" type="checkbox" className={styles.check} required />
-            <label htmlFor="c-ok">
-              I agree that PackAhead uses my details to answer this message, as described in
-              the <a href={PRIVACY_HREF}>privacy policy</a>.
-            </label>
+          <Field name="subject" label="SUBJECT" required error={errors.subject} fieldProps={fieldProps} />
+          <Field name="message" label="MESSAGE" multiline required error={errors.message} fieldProps={fieldProps} />
+          <div className={styles.consentWrap}>
+            <div className={styles.consent}>
+              <input
+                id="c-consent"
+                name="consent"
+                type="checkbox"
+                className={styles.check}
+                required
+                {...fieldProps("consent", "c-consent-error")}
+              />
+              <label htmlFor="c-consent">
+                I agree that PackAhead uses my details to answer this message, as described in
+                the <a href={PRIVACY_HREF}>privacy policy</a>.{" "}
+                <span className={styles.required} aria-hidden="true">*</span>
+              </label>
+            </div>
+            {errors.consent && (
+              <p id="c-consent-error" className={styles.error}>
+                {errors.consent}
+              </p>
+            )}
           </div>
           <div>
             <SwapButton type="submit" label="SEND MESSAGE" variant="light" />
@@ -58,22 +91,53 @@ export default function ContactForm() {
 }
 
 function Field({
-  id,
+  name,
   label,
   type = "text",
   autoComplete,
   required,
+  multiline,
+  error,
+  fieldProps,
 }: {
-  id: string;
+  name: string;
   label: string;
   type?: string;
   autoComplete?: string;
   required?: boolean;
+  multiline?: boolean;
+  error?: string;
+  fieldProps: ReturnType<typeof useFormValidation>["fieldProps"];
 }) {
+  const id = `c-${name}`;
+  const errorId = `${id}-error`;
+  const common = {
+    id,
+    name,
+    required,
+    autoComplete,
+    ...fieldProps(name, errorId),
+  };
   return (
     <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>{label}</label>
-      <input id={id} name={id} type={type} className={styles.input} autoComplete={autoComplete} required={required} />
+      <label htmlFor={id} className={styles.label}>
+        {label}
+        {required && (
+          <span className={styles.required} aria-hidden="true">
+            {" "}*
+          </span>
+        )}
+      </label>
+      {multiline ? (
+        <textarea {...common} rows={6} className={`${styles.input} ${styles.textarea}`} />
+      ) : (
+        <input {...common} type={type} className={styles.input} />
+      )}
+      {error && (
+        <p id={errorId} className={styles.error}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }

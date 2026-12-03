@@ -31,6 +31,8 @@
   --tint-blue: #EBF2FF;
   --dark-base: #170769;
   --dark-deep: #0b0630;
+  --error: #B42318; /* form errors on light backgrounds (6.6:1 on white) */
+  --error-on-dark: #FFB4AB; /* form errors on the dark frames (9.7:1) */
 
   /* ---------- Grid ---------- */
   --grid-max: 1440px;
@@ -211,4 +213,17 @@ button {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
