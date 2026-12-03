@@ -160,16 +160,16 @@
 
 .credit {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   column-gap: 0.4em;
 }
 
-/* Conversal logo in white, sized to sit on the text line. */
+/* Conversal logo in white. The artwork ends on the letters' baseline, so
+   its bottom edge sits on the baseline of "Website by". */
 .creditLogo {
   display: block;
   width: auto;
-  height: 16px;
-  transform: translateY(1px);
+  height: 12px;
 }
 
 /* The form is a direct child of .top (NewsletterForm renders it). */
@@ -234,6 +234,12 @@
     column-gap: 0.3em;
     min-height: 44px;
     margin-left: 0;
+  }
+  /* Logo on the text baseline; the 44px tap height stays. */
+  .credit {
+    align-items: baseline;
+    align-content: center;
+    flex-wrap: wrap;
   }
   /* 44px tap targets for the footer links on phones. */
   .col {

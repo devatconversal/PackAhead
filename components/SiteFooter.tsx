@@ -84,8 +84,8 @@ export default function SiteFooter() {
               className={styles.creditLogo}
               src="/brand/conversal-white.svg"
               alt="Conversal"
-              width={108}
-              height={16}
+              width={83}
+              height={12}
             />
           </a>
         </div>
