@@ -46,7 +46,7 @@ export const COORDINATOR: Partner = {
   where: "Finland · Espoo · Coordinator",
   city: "espoo",
   country: "finland",
-  url: "#",
+  url: "https://www.vttresearch.com/en",
 };
 
 export const PARTNERS: Partner[] = [
@@ -59,7 +59,7 @@ export const PARTNERS: Partner[] = [
     where: "Finland · Espoo",
     city: "espoo",
     country: "finland",
-    url: "#",
+    url: "https://www.metsagroup.com/",
   },
   {
     id: "biomatter",
@@ -70,7 +70,7 @@ export const PARTNERS: Partner[] = [
     where: "Lithuania · Vilnius",
     city: "vilnius",
     country: "lithuania",
-    url: "#",
+    url: "https://biomatter.ai/",
   },
   {
     id: "ugent",
@@ -81,7 +81,7 @@ export const PARTNERS: Partner[] = [
     where: "Belgium · Gent",
     city: "gent",
     country: "belgium",
-    url: "#",
+    url: "https://www.ugent.be/en",
   },
   {
     id: "gugc",
@@ -92,7 +92,7 @@ export const PARTNERS: Partner[] = [
     where: "South Korea · Incheon",
     city: "incheon",
     country: "korea",
-    url: "#",
+    url: "https://www.ghent.ac.kr/",
   },
   {
     id: "novasign",
@@ -103,7 +103,7 @@ export const PARTNERS: Partner[] = [
     where: "Austria · Vienna",
     city: "vienna",
     country: "austria",
-    url: "#",
+    url: "https://novasign.at/",
   },
   {
     id: "biosphere",
@@ -114,7 +114,7 @@ export const PARTNERS: Partner[] = [
     where: "Italy · Cesena",
     city: "cesena",
     country: "italy",
-    url: "#",
+    url: "https://www.biospheresrl.com/",
   },
   {
     id: "itene",
@@ -125,7 +125,7 @@ export const PARTNERS: Partner[] = [
     where: "Spain · Paterna",
     city: "paterna",
     country: "spain",
-    url: "#",
+    url: "https://itene.com/en/",
   },
   {
     id: "spi",
@@ -136,7 +136,7 @@ export const PARTNERS: Partner[] = [
     where: "Portugal · Porto",
     city: "porto",
     country: "portugal",
-    url: "#",
+    url: "https://spi.pt/en_gb/",
   },
   {
     id: "pack4food",
@@ -147,7 +147,7 @@ export const PARTNERS: Partner[] = [
     where: "Belgium · Gent",
     city: "gent",
     country: "belgium",
-    url: "#",
+    url: "https://pack4food.be/en",
   },
   {
     id: "sb",
@@ -158,7 +158,7 @@ export const PARTNERS: Partner[] = [
     where: "Belgium",
     city: "gent",
     country: "belgium",
-    url: "#",
+    url: "https://segers-balcaen.com/en/",
   },
   {
     id: "miscancell",
@@ -169,7 +169,7 @@ export const PARTNERS: Partner[] = [
     where: "The Netherlands · Arnhem",
     city: "arnhem",
     country: "netherlands",
-    url: "#",
+    url: "https://miscancell.nl/",
   },
   {
     id: "yaghma",
@@ -180,7 +180,7 @@ export const PARTNERS: Partner[] = [
     where: "The Netherlands · Delft",
     city: "delft",
     country: "netherlands",
-    url: "#",
+    url: "https://www.yaghma.nl/",
   },
 ];
 

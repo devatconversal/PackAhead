@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { COOKIES_HREF, LINKEDIN_HREF, PRIVACY_HREF } from "@/lib/nav";
+import { LEGAL_LINKS, LINKEDIN_HREF } from "@/lib/nav";
 import FramedPanel from "./FramedPanel";
 import NewsletterForm from "./NewsletterForm";
 import EuEmblem from "./EuEmblem";
@@ -62,11 +62,25 @@ export default function SiteFooter() {
               them. Grant Agreement No. 101287475
             </p>
           </div>
-          <div className={styles.legal}>
-            <a href={PRIVACY_HREF}>Privacy</a>
-            <a href={COOKIES_HREF}>Cookies</a>
-            <span>© 2026 PackAhead</span>
-          </div>
+        </div>
+
+        <div className={styles.base}>
+          <span className={styles.copy}>© 2026 PackAhead</span>
+          <nav className={styles.legal} aria-label="Legal">
+            {LEGAL_LINKS.map((link) => (
+              <a key={link.label} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <a
+            className={styles.credit}
+            href="https://www.conversal.be"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Website by <span className={styles.creditName}>Conversal</span>
+          </a>
         </div>
       </FramedPanel>
     </footer>

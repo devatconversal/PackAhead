@@ -57,7 +57,13 @@ export default function PartnersPage() {
                   In the lab, its automated biofoundry builds the production strains and
                   screens them for the best enzyme activity.
                 </p>
-                <a href={COORDINATOR.url} className={ui.visit}>
+                <a
+                  href={COORDINATOR.url}
+                  className={ui.visit}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit the VTT website"
+                >
                   Visit website <span className={ui.arr} aria-hidden="true">→</span>
                 </a>
               </div>
@@ -75,7 +81,12 @@ export default function PartnersPage() {
           <ul className={styles.grid}>
             {PARTNERS.map((p) => (
               <li key={p.id}>
-                <a href={p.url} className={`${ui.linkCard} ${styles.card}`}>
+                <a
+                  href={p.url}
+                  className={`${ui.linkCard} ${styles.card}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {/* The name follows in the heading, so the logo is decorative here. */}
                   <div className={styles.logo}>
                     <PartnerLogo id={p.id} alt="" />

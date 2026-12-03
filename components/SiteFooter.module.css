@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   column-gap: var(--gutter);
-  padding: 56px 0 64px;
+  padding: 56px 0 0;
 }
 
 .brandCol {
@@ -93,48 +93,73 @@
   color: #fff;
 }
 
-/* EU funding on columns 1–8, legal links on 9–12 (right-aligned), on one row. */
+/* Below the link columns: the EU funding row across the full width (white
+   space only above it), then one rule, then the base row. */
 .bottom {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   column-gap: var(--gutter);
   align-items: center;
-  padding-top: 28px;
-  padding-bottom: 64px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 72px;
+  padding-bottom: 40px;
 }
 
 .funding {
-  grid-column: 1 / span 8;
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
 .fundingText {
-  max-width: 780px;
   font-size: 12px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.legal {
-  grid-column: 9 / span 4;
-  justify-self: end;
+/* Base row: copyright, legal links, and the credit pushed to the right. */
+.base {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 8px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 28px 0 56px;
   font-size: 14px;
   line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.copy {
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.7);
 }
 
-.legal a {
-  color: rgba(255, 255, 255, 0.7);
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  white-space: nowrap;
 }
 
-.legal a:hover {
+.legal a,
+.credit {
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s;
+}
+
+.legal a:hover,
+.credit:hover {
+  color: #fff;
+}
+
+.credit {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.creditName {
+  font-weight: 600;
   color: #fff;
 }
 
@@ -154,7 +179,7 @@
   }
   .columns {
     row-gap: 28px;
-    padding: 40px 0 32px;
+    padding: 40px 0 0;
   }
   .brandCol {
     grid-column: 1 / -1;
@@ -170,16 +195,36 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    padding-bottom: 40px;
+    padding-top: 48px;
+    padding-bottom: 28px;
   }
   .funding {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
   }
+  /* Legal links in two columns; copyright and credit share the last row. */
+  .base {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 16px;
+    padding: 12px 0 32px;
+  }
   .legal {
-    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--gutter);
     white-space: normal;
+  }
+  .copy,
+  .credit {
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    column-gap: 0.3em;
+    min-height: 44px;
+    margin-left: 0;
   }
   /* 44px tap targets for the footer links on phones. */
   .col {
@@ -194,7 +239,7 @@
     min-height: 44px;
   }
   .legal a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     min-height: 44px;
   }
