@@ -2,10 +2,10 @@ import Reveal from "./Reveal";
 import styles from "./Deliverables.module.css";
 
 const ITEMS = [
-  "Tailor-made enzymes designed with in silico engineering and de novo design, built on genomic, proteomic and structural databases.",
+  "Tailor-made enzymes designed with in silico engineering and de novo design, built on genomics, proteomics and structural databases.",
   "Regenerated cellulose films demonstrated at TRL 7 using three cellulose feedstocks.",
-  "Robotic automated strain construction through the IBISBA accelerator.",
-  "Molecular simulations on European supercomputer infrastructure to screen plasticisers faster.",
+  "Robotic automated strain construction through facilities connected to the IBISBA network.",
+  "Molecular simulations on European supercomputer infrastructure to enable faster plasticiser screening.",
   "Machine learning models and a cost modelling framework that optimise film production conditions.",
   "An AI impact assessment and a regulatory monitoring tool covering the project tools.",
 ];

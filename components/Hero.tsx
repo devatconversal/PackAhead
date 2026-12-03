@@ -1,8 +1,30 @@
+import Image from "next/image";
 import SiteNav from "./SiteNav";
 import SwapButton from "./SwapButton";
+import { PARTNER_LOGOS, logoSrc } from "@/lib/partner-logos";
 import styles from "./Hero.module.css";
 
-const PARTNER_WIDTHS = [128, 96, 146, 110, 132, 88, 120, 104];
+/** One run of the white partner logos; the band shows it twice for a seamless loop. */
+function LogoGroup({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div className={styles.marqueeGroup} aria-hidden={hidden || undefined}>
+      {PARTNER_LOGOS.map((logo) => {
+        const { w, h } = logo.sizes.white;
+        return (
+          <Image
+            key={logo.slug}
+            className={styles.logo}
+            src={logoSrc(logo.slug, "white")}
+            alt={hidden ? "" : logo.name}
+            width={w}
+            height={h}
+            style={{ "--w": `${w}px`, "--h": `${h}px` } as React.CSSProperties}
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Hero() {
   return (
@@ -21,16 +43,8 @@ export default function Hero() {
 
         <div className={styles.marqueeMask}>
           <div className={styles.marqueeTrack}>
-            <div className={styles.marqueeGroup}>
-              {PARTNER_WIDTHS.map((width, i) => (
-                <span key={i} className={styles.chip} style={{ width }} />
-              ))}
-            </div>
-            <div className={styles.marqueeGroup} aria-hidden="true">
-              {PARTNER_WIDTHS.map((width, i) => (
-                <span key={i} className={styles.chip} style={{ width }} />
-              ))}
-            </div>
+            <LogoGroup />
+            <LogoGroup hidden />
           </div>
         </div>
       </div>

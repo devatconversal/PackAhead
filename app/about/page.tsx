@@ -17,22 +17,22 @@ const FACTS = [
   { value: "4 years", label: "Project duration" },
   { value: "1 Sep 2026", label: "Official start" },
   { value: "13 partners", label: "Research and industry" },
-  { value: "TRL 7", label: "Demonstrated in practice" },
+  { value: "TRL 7", label: "Demonstrated in practice by 2030" },
 ];
 
 const STEPS = [
   { title: "Feedstocks", text: "Three types of cellulose serve as the raw material." },
   { title: "Enzymatic activation", text: "Tailor-made enzymes prepare the cellulose pulp for processing." },
-  { title: "Film fabrication", text: "The pulp becomes thin, transparent and flexible film." },
+  { title: "Film fabrication", text: "The pulp becomes a thin, transparent and flexible film." },
   { title: "Packaging demonstrators", text: "The films are turned into real flexible food packaging." },
   { title: "End-of-life", text: "Used packaging is recognised, sorted and recycled." },
 ];
 
 const TOOLS = [
-  { title: "Enzyme design", text: "AI designs and improves enzymes, drawing on large genomic, proteomic and structural databases." },
-  { title: "Automated strain construction", text: "Robots build and test production strains through the IBISBA biotech accelerator." },
+  { title: "Enzyme design", text: "AI designs and improves enzymes, drawing on large genomics, proteomics and structural databases." },
+  { title: "Automated strain construction", text: "Robots build and test production strains through facilities connected to the IBISBA biotech accelerator." },
   { title: "Digital twin for scale-up", text: "Hybrid models simulate the bioprocess so it can be scaled up with fewer surprises." },
-  { title: "Faster plasticiser screening", text: "The additives that keep films flexible are screened much faster than in the lab alone." },
+  { title: "Faster plasticiser screening", text: "The additives that keep films flexible are screened much faster than traditional trial-and-error." },
   { title: "Supercomputer simulations", text: "Molecular simulations on European supercomputers show how cellulose and plasticisers interact." },
   { title: "Smarter film production", text: "Physics-informed machine learning finds the best production conditions for the films." },
   { title: "Cost and sustainability model", text: "One model weighs production costs and sustainability across many parameters at once." },
@@ -42,7 +42,7 @@ const TOOLS = [
 const GOALS = [
   {
     title: "Spark innovation in companies",
-    text: "PackAhead is an EU Innovation Action. Its focus is on helping companies take new technology from the lab to the production line, not on research for its own sake.",
+    text: "PackAhead is an EU Innovation Action. Its focus is on helping companies take new technology from the lab to the production line, not just research.",
   },
   {
     title: "Bring research and industry together",
@@ -157,9 +157,9 @@ export default function AboutPage() {
             together in one end-to-end optimisation model.
           </p>
         </div>
-        <div className={ui.glassGrid}>
+        <div className={`${ui.glassGrid} ${styles.tools}`}>
           {TOOLS.map((tool, i) => (
-            <div key={tool.title} className={ui.glassCard}>
+            <div key={tool.title} className={`${ui.glassCard} ${styles.tool}`}>
               <span className={ui.glassNumber}>{pad(i)}</span>
               <h3 className={ui.cardTitle}>{tool.title}</h3>
               <p>{tool.text}</p>

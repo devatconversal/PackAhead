@@ -47,7 +47,7 @@
 .marqueeTrack {
   display: flex;
   width: max-content;
-  animation: marquee 46s linear infinite;
+  animation: marquee 70s linear infinite;
 }
 
 @keyframes marquee {
@@ -66,11 +66,13 @@
   padding-right: 64px;
 }
 
-.chip {
+/* White partner logos, each at its own size (--w, --h), slightly muted. */
+.logo {
+  display: block;
   flex-shrink: 0;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.22);
+  width: var(--w);
+  height: var(--h);
+  opacity: 0.7;
 }
 
 @media (max-width: 820px) {
@@ -86,5 +88,9 @@
   }
   .heading {
     font-size: 40px;
+  }
+  .logo {
+    width: calc(var(--w) * 0.85);
+    height: calc(var(--h) * 0.85);
   }
 }

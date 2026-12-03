@@ -10,12 +10,12 @@ const PILLARS = [
   {
     n: "02",
     title: "End-of-life",
-    text: "Opening up recycling pathways for the films, supported by an optical identification system that sorts packaging automatically at end of life.",
+    text: "Opening up recycling, composting and biodegradation pathways for the films, supported by an optical identification system that sorts packaging automatically at end of life.",
   },
   {
     n: "03",
     title: "AI throughout",
-    text: "Artificial intelligence runs through the whole project: raw material composition, enzyme design, molecular simulation, film production conditions and recycling.",
+    text: "Artificial intelligence runs through the whole project: enzyme design & production, film formulation, process conditions, end-to-end value-chain optimisation, sorting, regulation and responsible AI assessment.",
   },
 ];
 

@@ -17,7 +17,10 @@ export default function SwapButton({ href, type, label }: Props) {
     <>
       <span className={styles.main}>{label}</span>
       <span className={styles.arrow} aria-hidden="true">
-        →
+        <span className={styles.track}>
+          <span className={styles.arrowIcon}>→</span>
+          <span className={styles.arrowIcon}>→</span>
+        </span>
       </span>
     </>
   );

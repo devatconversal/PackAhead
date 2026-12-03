@@ -35,6 +35,18 @@
   color: var(--ink);
 }
 
+/* Select: own chevron with room from the edge. */
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 52px;
+  background-image: url("/icons/chevron-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 14px 8px;
+  cursor: pointer;
+}
+
 .input:focus {
   outline: none;
   border-color: var(--mint);

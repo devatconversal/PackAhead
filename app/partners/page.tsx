@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import SiteFooter from "@/components/SiteFooter";
 import ui from "@/components/ui.module.css";
+import { logoBySlug, logoSrc } from "@/lib/partner-logos";
 import { COORDINATOR, PARTNERS } from "./data";
 import PartnerMap from "./PartnerMap";
 import styles from "./partners.module.css";
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 const FACTS = [
   { value: "13 partners", label: "One consortium" },
   { value: "VTT", label: "Coordinator, Finland" },
-  { value: "Europe + Korea", label: "Geographical reach" },
+  { value: "Europe + South Korea", label: "Geographical reach" },
   { value: "Research + industry", label: "Side by side" },
 ];
 
@@ -44,8 +46,9 @@ export default function PartnersPage() {
           </Reveal>
           <Reveal>
             <div className={styles.coord}>
-              {/* Placeholder until the VTT visual is supplied. */}
-              <div className={`${styles.logo} ${styles.coordVisual}`}>VTT visual</div>
+              <div className={`${styles.logo} ${styles.coordVisual}`}>
+                <PartnerLogo id={COORDINATOR.id} alt={COORDINATOR.logo} />
+              </div>
               <div className={styles.coordCopy}>
                 <span className={ui.label}>{COORDINATOR.kind}</span>
                 <h3 className={ui.cardTitleLg}>{COORDINATOR.name}</h3>
@@ -73,8 +76,10 @@ export default function PartnersPage() {
             {PARTNERS.map((p) => (
               <li key={p.id}>
                 <a href={p.url} className={`${ui.linkCard} ${styles.card}`}>
-                  {/* Placeholder until partner logos are supplied. */}
-                  <div className={styles.logo}>{p.logo}</div>
+                  {/* The name follows in the heading, so the logo is decorative here. */}
+                  <div className={styles.logo}>
+                    <PartnerLogo id={p.id} alt="" />
+                  </div>
                   <span className={ui.label}>{p.kind}</span>
                   <h3 className={ui.cardTitle}>{p.name}</h3>
                   <p className={ui.body}>{p.role}</p>
@@ -120,5 +125,25 @@ export default function PartnersPage() {
 
       <SiteFooter />
     </main>
+  );
+}
+
+/** Partner ids in data.ts that differ from the logo file slugs. */
+const LOGO_SLUG: Record<string, string> = { sb: "segers-balcaen" };
+
+/** Navy logo for the partner cards, at the size set in the design. */
+function PartnerLogo({ id, alt }: { id: string; alt: string }) {
+  const logo = logoBySlug(LOGO_SLUG[id] ?? id);
+  if (!logo) return null;
+  const { w, h } = logo.sizes.navy;
+  return (
+    <Image
+      className={styles.logoImg}
+      src={logoSrc(logo.slug, "navy")}
+      alt={alt}
+      width={w}
+      height={h}
+      style={{ "--w": `${w}px`, "--h": `${h}px` } as React.CSSProperties}
+    />
   );
 }

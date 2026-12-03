@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./Statement.module.css";
 
 const TEXT =
-  "PackAhead brings artificial intelligence into a bio-based packaging value chain. The project designs high-performance enzyme variants, produces recyclable cellulose films from three feedstocks, and optimises every step from raw material composition to end-of-life sorting.";
+  "PackAhead brings artificial intelligence into a bio-based packaging value chain. The project designs high-performance enzyme variants, produces recyclable cellulose films from three feedstocks, and optimises every step from raw material to end-of-life sorting.";
 
 const START_COLOR = [220, 220, 220] as const; // #DCDCDC
 const END_COLOR = [55, 127, 255] as const; // #377FFF

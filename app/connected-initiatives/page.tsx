@@ -114,7 +114,7 @@ export default function ConnectedInitiativesPage() {
               </div>
               <div className={ui.rows}>
                 {S3_FACTS.map((row) => (
-                  <div key={row.label} className={`${ui.row} ${ui.rowNarrow}`}>
+                  <div key={row.label} className={`${ui.row} ${ui.rowNarrow} ${styles.panelRow}`}>
                     <span className={ui.label}>{row.label}</span>
                     <span className={ui.body}>{row.value}</span>
                   </div>
@@ -177,7 +177,7 @@ export default function ConnectedInitiativesPage() {
 
       <CtaBand
         title="Working on something related?"
-        text="If your project or cluster works on bio-based packaging, cellulose or AI for bioprocessing, we would like to hear from you. Let's find out where our work connects."
+        text="If your project or cluster works on bio-based packaging, cellulose or AI for the bio-based value chains, we would like to hear from you. Let's find out where our work connects."
         href="/contact"
         label="GET IN TOUCH"
       />

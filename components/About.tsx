@@ -12,7 +12,7 @@ export default function About() {
             <h2 className={styles.heading}>Nature, accelerated</h2>
             <div className={styles.copy}>
               <p className={styles.text}>
-                PackAhead uses artificial intelligence to speed up biological innovation
+                PackAhead uses artificial intelligence and material to speed up biological innovation
                 and turn cellulose into a new generation of sustainable packaging films.
                 The project runs for four years and brings research institutions and
                 companies together across Europe and South Korea.

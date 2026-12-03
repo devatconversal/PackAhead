@@ -36,12 +36,16 @@
   color: var(--ink-soft);
 }
 
-/* Logo wall: six tiles of 2 grid columns. Deliberate deviation: tiles are
+/* Logo wall: 7 columns, the coordinator tile spans two (2 + 12 = 14 slots,
+   two full rows). Deliberate deviation from the 12-column grid: tiles are
    separated by 1px hairlines instead of the gutter. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   background: var(--line);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -61,10 +65,17 @@
   background: var(--surface-page);
 }
 
-.placeholder {
-  height: 26px;
-  border-radius: var(--radius-sm);
-  background: var(--line);
+.cellLead {
+  grid-column: span 2;
+}
+
+/* Each logo has its own size (--w, --h) so the wall looks balanced. */
+.logo {
+  display: block;
+  width: var(--w);
+  height: var(--h);
+  max-width: 84%;
+  object-fit: contain;
 }
 
 @media (max-width: 820px) {
@@ -72,13 +83,33 @@
   .copy {
     grid-column: 1 / -1;
   }
+  /* Three across on phones; the coordinator gets the full first row. */
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .cellLead {
+    grid-column: 1 / -1;
+  }
+  .cell {
+    height: 88px;
+    padding: 0 10px;
+  }
+  .logo {
+    width: calc(var(--w) * 0.7);
+    height: calc(var(--h) * 0.7);
+  }
 }
 
-@media (max-width: 820px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Scroll motion on phones (CSS scroll-driven animations). Browsers without
+   support, and visitors who prefer reduced motion, simply see the content. */
+@keyframes moRise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 820px) and (max-height: 1600px) and (prefers-reduced-motion: no-preference) {
+    .logo { animation: moRise linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    .cell:nth-child(3n + 3) .logo { animation-range: entry 30% cover 36%; }
+    .cell:nth-child(3n + 4) .logo { animation-range: entry 50% cover 42%; }
   }
 }

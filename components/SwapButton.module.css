@@ -1,9 +1,12 @@
 /* The two-part button: blue label + mint arrow tile. On hover the two
-   colours swap. Identical to the .btn in the Claude Design artboards. */
+   colours swap and, inside the tile, the arrow slides out to the right
+   while a new one slides in from the left (0.45 s). */
 
+/* align-items: stretch keeps the arrow tile as tall as the blue label,
+   also when the label wraps on a phone. */
 .group {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
   width: fit-content;
 }
@@ -11,7 +14,7 @@
 .main {
   display: inline-flex;
   align-items: center;
-  height: 52px;
+  min-height: 52px;
   padding: 0 24px;
   border-radius: var(--radius-sm);
   background: var(--blue);
@@ -26,16 +29,35 @@
 
 .arrow {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
   flex-shrink: 0;
+  overflow: hidden;
   width: 52px;
-  height: 52px;
+  min-height: 52px;
   border-radius: var(--radius-sm);
   background: var(--mint);
   color: #052018;
   font-size: 19px;
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Two arrows side by side; the track shows the right one at rest and
+   slides to the left one on hover. */
+.track {
+  display: flex;
+  flex-shrink: 0;
+  width: 104px;
+  transform: translateX(-52px);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arrowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
 }
 
 .group:hover .main {
@@ -48,12 +70,22 @@
   color: #fff;
 }
 
+.group:hover .track {
+  transform: translateX(0);
+}
+
 .button {
   padding: 0;
   margin: 0;
   border: 0;
   background: none;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
 }
 
 /* On phones the button fills the column and long labels wrap. */
@@ -65,8 +97,6 @@
   .main {
     flex: 1 1 auto;
     min-width: 0;
-    height: auto;
-    min-height: 52px;
     padding: 14px 18px;
     white-space: normal;
     line-height: 1.35;

@@ -11,6 +11,7 @@ const SECTORS = [
   "Retail and distribution",
   "Recycling and waste management",
   "Pulp, paper and bio-based materials",
+  "AI and digitalisation",
   "Research and education",
   "Government and policy",
   "Other",

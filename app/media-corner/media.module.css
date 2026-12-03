@@ -193,8 +193,16 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Document cards: lower cover, smaller code. */
   .cover {
-    height: 168px;
+    height: 120px;
+    padding: 16px 20px 18px;
+  }
+  .coverCode {
+    font-size: 40px;
+  }
+  .body {
+    padding: 18px 20px 16px;
   }
   .filters {
     flex-wrap: nowrap;
@@ -205,5 +213,19 @@
   }
   .fchip {
     flex-shrink: 0;
+  }
+}
+
+/* Scroll motion on phones (CSS scroll-driven animations). Browsers without
+   support, and visitors who prefer reduced motion, simply see the content. */
+@keyframes moRise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 820px) and (max-height: 1600px) and (prefers-reduced-motion: no-preference) {
+    .coverCode { animation: moRise linear both; animation-timeline: view(); animation-range: entry 20% cover 30%; }
+    /* The first card is already on screen when the page opens. */
+    .grid > li:first-child .coverCode { animation: none; }
   }
 }

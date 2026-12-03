@@ -4,7 +4,7 @@ import styles from "./Numbers.module.css";
 const STATS = [
   { value: "13", label: "partners" },
   { value: "4", label: "years, starting September 2026" },
-  { value: "TRL 7", label: "demonstration of the cellulose films" },
+  { value: "TRL 7", label: "demonstration of the cellulose films by the end of the project" },
   { value: "2032", label: "commercialisation at scale" },
 ];
 
