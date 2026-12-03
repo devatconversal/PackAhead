@@ -125,3 +125,56 @@
     white-space: normal;
   }
 }
+
+/* Mobile page hero, from Claude Design: fills one screen, the copy sits at
+   the bottom and the facts become small see-through tiles, two per row. */
+@media (max-width: 820px) {
+  .outer {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .frame {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .inner,
+  .withFacts {
+    flex: 1 1 auto;
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+  .copy {
+    margin-top: auto;
+    gap: 20px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .fact {
+    gap: 3px;
+    padding: 10px 12px 11px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .fact:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .factValue {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .factLabel {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
